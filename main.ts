@@ -23,12 +23,20 @@ const destinations = [
   path.join(process.cwd(), "output", "entry.txt"),
 ];
 
+let wroteAny = false;
+
 for (const dest of destinations) {
   try {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, ENTRY, "utf8");
     console.log(`wrote ${dest} (${[...ENTRY].length} characters)`);
+    wroteAny = true;
   } catch (err) {
     console.error(`could not write ${dest}: ${(err as Error).message}`);
   }
+}
+
+if (!wroteAny) {
+  console.error("could not write the entry to any destination");
+  process.exit(1);
 }
